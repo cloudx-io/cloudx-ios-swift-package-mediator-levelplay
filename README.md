@@ -6,7 +6,7 @@ Orchestrator is available on request: contact your CloudX account manager.
 ## Requirements
 
 - iOS 13 or later
-- Xcode 16 or later
+- Xcode 26 or later (LevelPlay SDK 9.8.0 is built with Xcode 26)
 - CloudX Core 3.14.0 or later
 
 ## Installation
