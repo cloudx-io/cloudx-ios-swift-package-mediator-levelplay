@@ -1,0 +1,43 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Select Xcode 16
+        run: sudo xcode-select --switch /Applications/Xcode_16.4.app
+      - name: Validate manifest
+        run: swift package dump-package
+      - name: Resolve dependencies
+        run: swift package resolve
+      - name: Build and test iOS consumers
+        run: |
+          destination=$(xcrun simctl list devices available --json | \
+            jq -r '[.devices | to_entries[] | select(.key | startswith("com.apple.CoreSimulator.SimRuntime.iOS-")) | .value[] | select(.isAvailable)][0].udid // empty')
+          if [[ -n "$destination" ]]; then
+            xcodebuild test \
+              -scheme CloudXLevelPlayMediator \
+              -destination "id=$destination" \
+              CODE_SIGNING_ALLOWED=NO
+          else
+            xcodebuild build-for-testing \
+              -scheme CloudXLevelPlayMediator \
+              -destination 'generic/platform=iOS Simulator' \
+              CODE_SIGNING_ALLOWED=NO
+          fi
+      - name: Verify artifact checksum
+        run: |
+          curl --fail --location --output /tmp/CloudXLevelPlayMediator.xcframework.zip \
+            https://github.com/cloudx-io/cloudx-ios-swift-package-mediator-levelplay/releases/download/binary/9080000.0.0/CloudXLevelPlayMediator.xcframework.zip
+          test "$(swift package compute-checksum /tmp/CloudXLevelPlayMediator.xcframework.zip)" = \
+            "b39c646a89a9c0968b03dfacd102a8aa1a5c07103fe25ec6f8122de5d9f03a4f"
