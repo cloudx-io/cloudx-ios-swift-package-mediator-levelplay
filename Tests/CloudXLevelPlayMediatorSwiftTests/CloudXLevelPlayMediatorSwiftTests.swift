@@ -4,7 +4,7 @@ import XCTest
 
 final class CloudXLevelPlayMediatorSwiftTests: XCTestCase {
     func testMediatorIsLinkedAndRegistered() {
-        XCTAssertEqual(CLXLevelPlayMediatorVersion, "9.8.0.0.0")
+        XCTAssertEqual(CLXLevelPlayMediatorVersion, "9.6.1.0.0")
         XCTAssertNotNil(NSClassFromString("CLXLevelPlayMediatorMetadataProvider"))
     }
 }

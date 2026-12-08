@@ -20,14 +20,14 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/ironsource-mobile/LevelPlay-Swift-Package.git",
-            exact: "9.8.0"
+            exact: "9.6.1"
         ),
     ],
     targets: [
         .binaryTarget(
             name: "CloudXLevelPlayMediator",
-            url: "https://github.com/cloudx-io/cloudx-ios-swift-package-mediator-levelplay/releases/download/binary/9080000.0.0/CloudXLevelPlayMediator.xcframework.zip",
-            checksum: "b39c646a89a9c0968b03dfacd102a8aa1a5c07103fe25ec6f8122de5d9f03a4f"
+            url: "https://github.com/cloudx-io/cloudx-ios-swift-package-mediator-levelplay/releases/download/binary/9060100.0.0/CloudXLevelPlayMediator.xcframework.zip",
+            checksum: "a98b9ac009088cab56b7d793d1308a59d627f2f9dc958f134709393b29952375"
         ),
         .target(
             name: "CloudXLevelPlayMediatorPackage",
