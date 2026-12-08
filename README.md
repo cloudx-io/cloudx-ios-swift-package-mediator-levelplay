@@ -26,8 +26,10 @@ flag to retain the CloudX registration code.
 | Package version | CloudX LevelPlay mediator | LevelPlay SDK |
 | --- | --- | --- |
 | `9080000.0.0` | `9.8.0.0.0` | `9.8.0.0` |
+| `9070000.0.0` | `9.7.0.0.0` | `9.7.0.0` |
+| `9060100.0.0` | `9.6.1.0.0` | `9.6.1.0` |
 
-The package installs CloudX Core and LevelPlay SDK `9.8.0.0`. Initialize CloudX as the CloudX iOS documentation describes. The mediator registers when the application loads.
+The package installs CloudX Core and the LevelPlay SDK version in the table. Use `9080000.0.0` unless your app is pinned to an older LevelPlay SDK. Initialize CloudX as the CloudX iOS documentation describes. The mediator registers when the application loads.
 
 ## Versioning
 
