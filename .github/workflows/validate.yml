@@ -38,6 +38,6 @@ jobs:
       - name: Verify artifact checksum
         run: |
           curl --fail --location --output /tmp/CloudXLevelPlayMediator.xcframework.zip \
-            https://github.com/cloudx-io/cloudx-ios-swift-package-mediator-levelplay/releases/download/binary/9080000.0.0/CloudXLevelPlayMediator.xcframework.zip
+            https://github.com/cloudx-io/cloudx-ios-swift-package-mediator-levelplay/releases/download/binary/9070000.0.0/CloudXLevelPlayMediator.xcframework.zip
           test "$(swift package compute-checksum /tmp/CloudXLevelPlayMediator.xcframework.zip)" = \
-            "b39c646a89a9c0968b03dfacd102a8aa1a5c07103fe25ec6f8122de5d9f03a4f"
+            "a8c35512a3598a2fb7bb84d4dfd69fdf771e3d7a27aefb99e48fa132abae6880"

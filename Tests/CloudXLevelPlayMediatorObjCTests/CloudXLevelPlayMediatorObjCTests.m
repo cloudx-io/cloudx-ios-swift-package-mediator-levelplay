@@ -8,7 +8,7 @@
 @implementation CloudXLevelPlayMediatorObjCTests
 
 - (void)testMediatorIsLinkedAndRegistered {
-    XCTAssertEqualObjects(CLXLevelPlayMediatorVersion, @"9.8.0.0.0");
+    XCTAssertEqualObjects(CLXLevelPlayMediatorVersion, @"9.7.0.0.0");
     XCTAssertNotNil(NSClassFromString(@"CLXLevelPlayMediatorMetadataProvider"));
 }
 
